@@ -47,6 +47,44 @@ add_blueprint_event_node(
 )
 ```
 
+### add_custom_event
+
+イベントグラフに Custom Event ノードを追加します。`delegate_node_id` と `delegate_pin` を渡すと、エディタでデリゲートピンからドラッグして「カスタムイベントを追加」を選んだときと同じく、そのピンのデリゲートのシグネチャを持つイベントを作り、イベントの `OutputDelegate` ピンをそのピンに接続します。
+
+**パラメータ:**
+- `blueprint_name` (string) - 対象のBlueprint名
+- `event_name` (string) - Custom Event の名前。Blueprint の既存のイベント・関数・グラフ・変数・コンポーネント、親クラスの関数と同じ名前 (大文字小文字は区別しない) はエラー
+- `delegate_node_id` (string, optional) - デリゲート入力ピンを持つノードの ID。`delegate_pin` と組で渡す
+- `delegate_pin` (string, optional) - そのノードのデリゲート入力ピン名 (例: `K2_SetTimerDelegate` の `Delegate`)
+- `node_position` (array, optional) - [X, Y] 位置 (デフォルト: [0, 0])
+- `graph_name` (string, optional) - イベントグラフ名。省略時はイベントグラフ。関数グラフはエラー
+- `path` (string, optional) - コンテンツブラウザパス (デフォルト: "/Game/Blueprints")
+
+**戻り値:**
+- `node_id`, `node_class` (`K2Node_CustomEvent`), `event_name`, `graph_name`, `bound_to_delegate`
+- 接続したときは `delegate_node_id`, `delegate_pin`, `signature` (シグネチャ関数のパス)
+- `pins` - 新しいノードの全ピン (`name`, `direction`, `type`, `full_type`, `connected`)。シグネチャの引数は出力ピンとして並ぶので、そのまま `connect_blueprint_nodes` で先へつなげる
+
+**エラー (ノードは追加されない):**
+- ピンが無い: `1206` (`details.reason = pin_not_found`)
+- デリゲート入力ピンではない / 既に接続済み: `1212` (`not_a_delegate_input_pin` / `pin_already_connected`)
+- 名前が使用済み: `1217` (`custom_event_exists` / `event_exists` / `parent_function_exists` など)
+- ノードが無い: `1210`、片方だけ渡した: `1002`、関数グラフ指定: `1212` (`not_an_event_graph`)
+
+**例:**
+```python
+timer = add_blueprint_function_node(
+    blueprint_name="BP_MyActor", target="KismetSystemLibrary",
+    function_name="K2_SetTimerDelegate", node_position=[300, 0]
+)
+ev = add_custom_event(
+    blueprint_name="BP_MyActor", event_name="OnTimer",
+    delegate_node_id=timer["node_id"], delegate_pin="Delegate",
+    node_position=[0, 300]
+)
+# ev["pins"] にシグネチャの引数 (例: Value) が出力ピンとして入る
+```
+
 ### add_blueprint_input_action_node
 
 Blueprintのイベントグラフにインプットアクションイベントノードを追加します。

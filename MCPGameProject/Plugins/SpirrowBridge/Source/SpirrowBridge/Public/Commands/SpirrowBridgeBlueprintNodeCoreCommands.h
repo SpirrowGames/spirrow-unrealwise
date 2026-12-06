@@ -31,4 +31,7 @@ private:
     TSharedPtr<FJsonObject> HandleAddFunctionGraph(const TSharedPtr<FJsonObject>& Params);
     TSharedPtr<FJsonObject> HandleAddFunctionOverride(const TSharedPtr<FJsonObject>& Params);
     TSharedPtr<FJsonObject> HandleListBlueprintGraphs(const TSharedPtr<FJsonObject>& Params);
+
+    // Custom events, optionally bound to a delegate pin - SpirrowBridgeBlueprintNodeCustomEventCommands.cpp
+    TSharedPtr<FJsonObject> HandleAddCustomEvent(const TSharedPtr<FJsonObject>& Params);
 };

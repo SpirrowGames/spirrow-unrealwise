@@ -42,13 +42,13 @@ help(category="editor", command="spawn_actor")       # パラメータ詳細
 
 ## 機能サマリー
 
-### メタツール (15カテゴリ = 189コマンド)
+### メタツール (15カテゴリ = 196コマンド)
 
 | メタツール | 説明 | コマンド数 | 状態 |
 |-----------|------|-----------|------|
-| `editor` | Actor操作、トランスフォーム、プロパティ、レベル、WorldSettings、Screenshot/Camera/Showflag/LiveCoding 🆕 v0.10.0 | 22 | ✅ |
+| `editor` | Actor操作、トランスフォーム、プロパティ、レベル、WorldSettings、Screenshot/Camera/Showflag/LiveCoding 🆕 v0.10.0 | 23 | ✅ |
 | `blueprint` | BP作成、コンパイル、プロパティ、DataAsset (LSB対応) | 21 | ✅ |
-| `blueprint_node` | イベント、関数、変数、フロー制御、数学 (LSB + 外部UPROPERTY + typed Subsystem) | 24 | ✅ |
+| `blueprint_node` | イベント、関数、変数、フロー制御、数学、関数グラフ、Custom Event (LSB + 外部UPROPERTY + typed Subsystem) | 30 | ✅ |
 | `umg_widget` | テキスト、画像、ボタン、スライダー、Border 等 (全て parent_name 対応 v0.9.7) | 18 | ✅ |
 | `umg_layout` | VBox/HBox、WidgetSwitcher、ScrollBox、リペアレント (reparent 整合性強化 v0.9.7) | 6 | ✅ |
 | `umg_variable` | Widget変数、関数、イベント | 5 | ✅ |
@@ -82,7 +82,7 @@ help(category="editor", command="spawn_actor")       # パラメータ詳細
 | | 数 |
 |---|---|
 | **MCP登録ツール合計** | **27** |
-| **内包コマンド合計** | **189** |
+| **内包コマンド合計** | **196** |
 
 ---
 
@@ -151,15 +151,19 @@ editor(command="save_current_level")
 - 個別エントリ: `property_name="MapProp.KeyName"`, `property_value=value`
 - エントリ削除: `property_name="MapProp.KeyName"`, `property_value=null`
 
-### BPノードグラフ (24)
+### BPノードグラフ (30)
 
-- **イベント/関数** (3): `add_blueprint_event_node`, `add_blueprint_input_action_node`, `add_blueprint_function_node`
+- **イベント/関数** (4): `add_blueprint_event_node`, `add_custom_event` 🆕, `add_blueprint_input_action_node`, `add_blueprint_function_node`
+- **関数グラフ** (3): `add_function_graph`, `add_function_override`, `list_blueprint_graphs`
+- **コンテナ** (1): `add_make_container_node`
+- **非推奨** (1): `add_foreach_loop_node` (`add_forloop_with_break_node` を使う)
 - **接続/検索/編集** (6): `connect_blueprint_nodes`, `disconnect_blueprint_nodes`, `find_blueprint_nodes`, `set_node_pin_value`, `delete_blueprint_node`, `move_blueprint_node`
 - **変数/参照** (5): `add_blueprint_variable`, `add_variable_get_node`, `add_variable_set_node`, `add_blueprint_get_self_component_reference`, `add_blueprint_self_reference`
 - **制御フロー/数学** (7): `add_branch_node`, `add_sequence_node`, `add_delay_node`, `add_forloop_with_break_node`, `add_print_string_node`, `add_math_node`, `add_comparison_node`
 - **外部UPROPERTY / Subsystem** 🆕 (3): `add_external_property_set_node`, `add_external_property_get_node`, `add_get_subsystem_node`
 
 **add_blueprint_event_node**: BlueprintImplementableEvent オーバーライド対応
+**add_custom_event** 🆕: Custom Event ノードを追加。`delegate_node_id` + `delegate_pin` を渡すとエディタの「デリゲートピンからドラッグ → カスタムイベントを追加」と同じく、そのデリゲートのシグネチャを持つイベントを作ってピンに接続する。応答に node_id とピン一覧 (パラメータ出力ピンを含む)
 **add_blueprint_function_node**: `Set<Prop>`/`Get<Prop>` 関数名が見つからない場合、同名の外部 UPROPERTY Set/Get ノードに自動 fallback 🆕
 **set_node_pin_value**: Class/SoftClass/Object/SoftObject/Interface ピンに対応 (`Pin->DefaultObject` + `ReconstructNode`) 🆕
 

@@ -382,7 +382,7 @@ COMMAND_SCHEMAS = {
     },
 
     # =========================================================================
-    # BLUEPRINT_NODE (21 commands)
+    # BLUEPRINT_NODE (30 commands)
     #
     # All commands in this section accept two optional params (not shown in
     # every schema entry for brevity):
@@ -409,6 +409,20 @@ COMMAND_SCHEMAS = {
                 "target_type": {"type": "str", "default": "blueprint", "desc": "'blueprint' (default) or 'level_blueprint' to target the Level Script Blueprint"},
                 "level_path": {"type": "str", "desc": "Level asset path (e.g. /Game/Maps/MyMap). Omit for current level. Only used when target_type=level_blueprint"},
                 "rationale": {"type": "str", "desc": "Design rationale"},
+            },
+        },
+        "add_custom_event": {
+            "brief": "Add a Custom Event node to an event graph. With delegate_node_id + delegate_pin it does what the editor's 'Add Custom Event' on a dragged delegate pin does: the event takes that delegate's signature and its OutputDelegate pin is wired to the pin. Returns node_id, event_name and the node's pins (name, direction, type, full_type) so its parameter outputs can be wired further",
+            "params": {
+                "blueprint_name": {"type": "str", "required": False, "desc": "Blueprint name (required unless target_type=level_blueprint)"},
+                "event_name": {"type": "str", "required": True, "desc": "Name of the new custom event. Refused when an event, function, graph, variable or component of the Blueprint (or a function of its parent classes) already uses it"},
+                "delegate_node_id": {"type": "str", "desc": "Node (GUID) that has the delegate input pin to bind to. Give together with delegate_pin"},
+                "delegate_pin": {"type": "str", "desc": "Name of that node's delegate input pin (e.g. 'Delegate' on KismetSystemLibrary.K2_SetTimerDelegate). Refused when the pin does not exist, is not a delegate input, or is already connected"},
+                "node_position": {"type": "list[int]", "default": [0, 0], "desc": "Node position [x,y]"},
+                "graph_name": {"type": "str", "desc": "Event graph to place the node in. Omit for the event graph. Function graphs are refused (custom events live in event graphs)"},
+                "path": {"type": "str", "default": "/Game/Blueprints", "desc": "Content path"},
+                "target_type": {"type": "str", "default": "blueprint", "desc": "'blueprint' (default) or 'level_blueprint' to target the Level Script Blueprint"},
+                "level_path": {"type": "str", "desc": "Level asset path (e.g. /Game/Maps/MyMap). Omit for current level. Only used when target_type=level_blueprint"},
             },
         },
         "add_blueprint_input_action_node": {

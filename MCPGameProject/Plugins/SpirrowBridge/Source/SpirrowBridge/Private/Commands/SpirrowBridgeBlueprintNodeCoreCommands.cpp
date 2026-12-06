@@ -138,6 +138,11 @@ TSharedPtr<FJsonObject> FSpirrowBridgeBlueprintNodeCoreCommands::HandleCommand(c
     {
         return HandleListBlueprintGraphs(Params);
     }
+    // Custom events - SpirrowBridgeBlueprintNodeCustomEventCommands.cpp
+    else if (CommandType == TEXT("add_custom_event"))
+    {
+        return HandleAddCustomEvent(Params);
+    }
 
     return nullptr;
 }

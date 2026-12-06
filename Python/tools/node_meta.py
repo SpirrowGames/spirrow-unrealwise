@@ -8,6 +8,7 @@ logger = logging.getLogger("SpirrowBridge")
 
 COMMANDS = {
     "add_blueprint_event_node": "add_blueprint_event_node",
+    "add_custom_event": "add_custom_event",
     "add_blueprint_input_action_node": "add_blueprint_input_action_node",
     "add_blueprint_function_node": "add_blueprint_function_node",
     "connect_blueprint_nodes": "connect_blueprint_nodes",
@@ -51,7 +52,7 @@ def register_node_meta_tool(mcp: FastMCP):
     @mcp.tool()
     def blueprint_node(ctx: Context, command: str, params: Dict[str, Any] = {}) -> Dict[str, Any]:
         """Blueprint nodes: events, functions, variables, flow control, math.
-        Commands: add_blueprint_event_node, add_blueprint_input_action_node,
+        Commands: add_blueprint_event_node, add_custom_event, add_blueprint_input_action_node,
         add_blueprint_function_node, connect_blueprint_nodes, disconnect_blueprint_nodes,
         add_blueprint_variable,
         add_blueprint_get_self_component_reference, add_blueprint_self_reference,
@@ -66,6 +67,11 @@ def register_node_meta_tool(mcp: FastMCP):
 
         Node commands work on the event graph unless params has graph_name
         (a function graph made by add_function_graph / add_function_override).
+
+        Custom events: add_custom_event places a Custom Event in an event graph.
+        With delegate_node_id + delegate_pin it is the editor's "Add Custom
+        Event" on a dragged delegate pin: the event takes the delegate's
+        signature and is wired to the pin; the response lists its pins.
 
         Level Blueprint support: every command in this tool accepts optional
         target_type="level_blueprint" to edit the current level's Level Script

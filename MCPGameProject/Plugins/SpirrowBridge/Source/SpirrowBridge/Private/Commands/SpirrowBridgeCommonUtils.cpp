@@ -481,8 +481,11 @@ TGraphNode* SpirrowBridgePrimitives::SafeCreateBTGraphAndRuntimeNode(
         return nullptr;
     }
 
+    // The runtime node belongs to the BehaviorTree asset, not to the editor-only graph node: UBehaviorTree::RootNode
+    // points at it, and a node outered to a graph node is dropped when the asset is cooked (the cooked tree then has
+    // no root and never runs). Decorators and services below already use the BehaviorTree as outer.
     TRuntimeBase* RuntimeNode = NewObject<TRuntimeBase>(
-        GraphNode,
+        BTGraph->GetOuter(),
         RuntimeNodeClass,
         RuntimeNodeName,
         RF_Transactional);
